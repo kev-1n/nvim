@@ -133,6 +133,12 @@ return {
                 ['<C-y>'] = cmp.mapping.confirm({ select = true }),
                 ["<C-Space>"] = cmp.mapping.complete(),
             }),
+            -- Bordes en el menú y la documentación, a juego con los
+            -- flotantes de diagnóstico.
+            window = {
+                completion = cmp.config.window.bordered(),
+                documentation = cmp.config.window.bordered(),
+            },
             sources = cmp.config.sources({
                 { name = 'nvim_lsp' },
                 { name = 'luasnip' },
@@ -141,8 +147,19 @@ return {
             })
         })
 
-        -- Diagnósticos: ventana flotante con borde redondeado (<leader>vd).
+        -- Diagnósticos: texto inline (Neovim 0.11+ lo trae apagado por
+        -- defecto), iconos en la columna de signos y ventana flotante
+        -- con borde redondeado (<leader>vd).
         vim.diagnostic.config({
+            virtual_text = true,
+            signs = {
+                text = {
+                    [vim.diagnostic.severity.ERROR] = "",
+                    [vim.diagnostic.severity.WARN] = "",
+                    [vim.diagnostic.severity.HINT] = "",
+                    [vim.diagnostic.severity.INFO] = "",
+                },
+            },
             float = {
                 focusable = false,
                 style = "minimal",

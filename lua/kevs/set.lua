@@ -24,6 +24,8 @@ vim.opt.undofile = true
 vim.opt.hlsearch = false
 vim.opt.incsearch = true
 
+vim.opt.cursorline = true    -- resaltado sutil de la línea actual
+
 vim.opt.scrolloff = 8        -- mantener 8 líneas de margen al hacer scroll
 vim.opt.signcolumn = "yes"   -- columna de signos siempre visible (evita saltos)
 vim.opt.isfname:append("@-@")

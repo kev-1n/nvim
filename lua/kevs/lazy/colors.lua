@@ -1,90 +1,95 @@
--- Esquemas de color. El activo es rose-pine-moon con fondo transparente
--- (via ColorMyPencils); tokyonight, gruvbox y brightburn quedan instalados
--- como alternativas (:colorscheme <nombre> o :lua ColorMyPencils("nombre")).
+-- Temas y transparencia.
+--
+-- Diseño: la transparencia NO depende de cada tema — es una regla global
+-- (vim.g.transparent_enabled) que un autocmd ColorScheme reaplica después
+-- de CUALQUIER cambio de tema, preservando el color de texto.
+--
+-- Tema principal: rose-pine-moon. Alternativas (tokyonight, gruvbox,
+-- brightburn) con lazy = true: no cuestan nada al arrancar y lazy.nvim
+-- las carga solo al hacer :colorscheme <tema>.
+--
+-- Atajos:
+--   <leader>vc → selector de temas con preview en vivo (telescope)
+--   <leader>zt → alternar transparencia
 
--- Aplica un colorscheme (por defecto rose-pine-moon) y hace el fondo
--- transparente para usar el del terminal.
-function ColorMyPencils(color)
-	color = color or "rose-pine-moon"
-	vim.cmd.colorscheme(color)
+-- Un único interruptor de transparencia para todos los temas.
+vim.g.transparent_enabled = true
 
-	vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
-	vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
+-- Quita el fondo de un grupo SIN perder el color de texto.
+local function clear_bg(group)
+    local hl = vim.api.nvim_get_hl(0, { name = group, link = false })
+    hl.bg = nil
+    hl.ctermbg = nil
+    vim.api.nvim_set_hl(0, group, hl)
 end
 
-return {
-
-    -- brightburn: tema alternativo de alto contraste.
-    {
-        "erikbackman/brightburn.vim",
-    },
-
-    -- tokyonight: tema alternativo (variante "storm", sin itálicas).
-    {
-        "folke/tokyonight.nvim",
-        config = function()
-            require("tokyonight").setup({
-                style = "storm",
-                transparent = true,
-                terminal_colors = true,
-                styles = {
-                    comments = { italic = false },
-                    keywords = { italic = false },
-                    sidebars = "dark",
-                    floats = "dark",
-                },
-            })
+-- Corre después de cualquier :colorscheme → la transparencia sobrevive
+-- a los cambios de tema, vengan de donde vengan.
+vim.api.nvim_create_autocmd("ColorScheme", {
+    group = vim.api.nvim_create_augroup("KevsTransparency", {}),
+    callback = function()
+        if not vim.g.transparent_enabled then return end
+        for _, group in ipairs({
+            "Normal", "NormalNC", "NormalFloat", "SignColumn", "EndOfBuffer",
+        }) do
+            clear_bg(group)
         end
-    },
+    end,
+})
 
-    -- gruvbox: tema alternativo (sin itálicas ni subrayados).
-    {
-        "ellisonleao/gruvbox.nvim",
-        name = "gruvbox",
-        config = function()
-            require("gruvbox").setup({
-                terminal_colors = true,
-                undercurl = true,
-                underline = false,
-                bold = true,
-                italic = {
-                    strings = false,
-                    emphasis = false,
-                    comments = false,
-                    operators = false,
-                    folds = false,
-                },
-                strikethrough = true,
-                invert_selection = false,
-                invert_signs = false,
-                invert_tabline = false,
-                invert_intend_guides = false,
-                inverse = true,
-                contrast = "",
-                palette_overrides = {},
-                overrides = {},
-                dim_inactive = false,
-                transparent_mode = false,
-            })
-        end,
-    },
+vim.keymap.set("n", "<leader>zt", function()
+    vim.g.transparent_enabled = not vim.g.transparent_enabled
+    vim.cmd.colorscheme(vim.g.colors_name) -- reaplica el tema actual
+end, { desc = "Alternar transparencia" })
 
-    -- rose-pine: el tema principal; se aplica al arrancar.
+vim.keymap.set("n", "<leader>vc", function()
+    require("telescope.builtin").colorscheme({ enable_preview = true })
+end, { desc = "Selector de temas" })
+
+return {
+    -- rose-pine: tema principal, carga primero y se aplica al arrancar.
+    -- (Sin disable_background: la transparencia la maneja el autocmd.)
     {
         "rose-pine/neovim",
         name = "rose-pine",
         lazy = false,
         priority = 1000,
-        config = function()
-            require('rose-pine').setup({
-                disable_background = true,
-                styles = {
-                    italic = false,
-                },
-            })
-
-            ColorMyPencils()
-        end
+        opts = { styles = { italic = false } },
+        config = function(_, opts)
+            require("rose-pine").setup(opts)
+            vim.cmd.colorscheme("rose-pine-moon")
+        end,
     },
 
+    -- tokyonight: alternativa (variante "storm", sin itálicas).
+    {
+        "folke/tokyonight.nvim",
+        lazy = true,
+        opts = {
+            style = "storm",
+            styles = {
+                comments = { italic = false },
+                keywords = { italic = false },
+            },
+        },
+    },
+
+    -- gruvbox: alternativa (sin itálicas).
+    {
+        "ellisonleao/gruvbox.nvim",
+        name = "gruvbox",
+        lazy = true,
+        opts = {
+            italic = {
+                strings = false,
+                emphasis = false,
+                comments = false,
+                operators = false,
+                folds = false,
+            },
+        },
+    },
+
+    -- brightburn: alternativa de alto contraste (vimscript, sin setup).
+    { "erikbackman/brightburn.vim", lazy = true },
 }
