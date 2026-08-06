@@ -4,9 +4,9 @@
 -- (vim.g.transparent_enabled) que un autocmd ColorScheme reaplica después
 -- de CUALQUIER cambio de tema, preservando el color de texto.
 --
--- Tema principal: rose-pine-moon. Alternativas (tokyonight, gruvbox,
--- brightburn) con lazy = true: no cuestan nada al arrancar y lazy.nvim
--- las carga solo al hacer :colorscheme <tema>.
+-- Tema principal: tokyonight-storm. El resto son alternativas con
+-- lazy = true: no cuestan nada al arrancar y lazy.nvim las carga solo
+-- al hacer :colorscheme <tema> (o al elegirlas en el selector).
 --
 -- Atajos:
 --   <leader>vc → selector de temas con preview en vivo (telescope)
@@ -47,49 +47,84 @@ vim.keymap.set("n", "<leader>vc", function()
 end, { desc = "Selector de temas" })
 
 return {
-    -- rose-pine: tema principal, carga primero y se aplica al arrancar.
-    -- (Sin disable_background: la transparencia la maneja el autocmd.)
+    -- tokyonight: TEMA PRINCIPAL, carga primero y se aplica al arrancar.
+    -- Variantes: tokyonight, tokyonight-night, tokyonight-storm,
+    --            tokyonight-moon, tokyonight-day (claro)
     {
-        "rose-pine/neovim",
-        name = "rose-pine",
+        "folke/tokyonight.nvim",
         lazy = false,
         priority = 1000,
-        opts = { styles = { italic = false } },
+        opts = {
+            style = "storm",
+        },
         config = function(_, opts)
-            require("rose-pine").setup(opts)
-            vim.cmd.colorscheme("rose-pine-moon")
+            require("tokyonight").setup(opts)
+            vim.cmd.colorscheme("tokyonight-storm")
         end,
     },
 
-    -- tokyonight: alternativa (variante "storm", sin itálicas).
+    -- rose-pine: tonos suaves y bajos en contraste.
+    -- Variantes: rose-pine, rose-pine-main, rose-pine-moon,
+    --            rose-pine-dawn (claro)
     {
-        "folke/tokyonight.nvim",
+        "rose-pine/neovim",
+        name = "rose-pine",
         lazy = true,
-        opts = {
-            style = "storm",
-            styles = {
-                comments = { italic = false },
-                keywords = { italic = false },
-            },
-        },
     },
 
-    -- gruvbox: alternativa (sin itálicas).
+    -- gruvbox: el clásico retro de contraste cálido.
+    -- Variantes: gruvbox (oscuro o claro según :set background=dark|light)
     {
         "ellisonleao/gruvbox.nvim",
         name = "gruvbox",
         lazy = true,
-        opts = {
-            italic = {
-                strings = false,
-                emphasis = false,
-                comments = false,
-                operators = false,
-                folds = false,
-            },
-        },
+        opts = {},
+    },
+
+    -- catppuccin: pasteles suaves, probablemente el tema más popular hoy.
+    -- Variantes: catppuccin, catppuccin-mocha (el más oscuro),
+    --            catppuccin-macchiato, catppuccin-frappe,
+    --            catppuccin-latte (claro)
+    {
+        "catppuccin/nvim",
+        name = "catppuccin",
+        lazy = true,
+        opts = {},
+    },
+
+    -- kanagawa: inspirado en la gran ola de Hokusai, tonos japoneses.
+    -- Variantes: kanagawa, kanagawa-wave (default), kanagawa-dragon
+    --            (más oscuro), kanagawa-lotus (claro)
+    {
+        "rebelot/kanagawa.nvim",
+        lazy = true,
+        opts = {},
+    },
+
+    -- nightfox: familia grande de temas, muy cuidados y accesibles.
+    -- Variantes: nightfox, duskfox, nordfox, terafox, carbonfox,
+    --            dayfox (claro), dawnfox (claro)
+    {
+        "EdenEast/nightfox.nvim",
+        lazy = true,
+        opts = {},
+    },
+
+    -- everforest: verdes cálidos, pensado para descansar la vista.
+    -- Variantes: everforest (oscuro o claro según :set background)
+    {
+        "neanias/everforest-nvim",
+        lazy = true,
+        config = function()
+            -- everforest trae las itálicas apagadas por defecto;
+            -- se activan para que coincida con el resto de los temas.
+            require("everforest").setup({
+                italics = true,
+            })
+        end,
     },
 
     -- brightburn: alternativa de alto contraste (vimscript, sin setup).
+    -- Variantes: brightburn
     { "erikbackman/brightburn.vim", lazy = true },
 }

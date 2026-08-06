@@ -247,8 +247,8 @@ Se activan solo cuando hay un servidor de lenguaje conectado al archivo.
 
 | Plugin | Función |
 |---|---|
-| **rose-pine** | El tema activo (variante moon) |
-| **tokyonight, gruvbox, brightburn** | Temas alternativos; se cargan solo si los eliges |
+| **tokyonight** | El tema activo (variante storm) |
+| **rose-pine, gruvbox, catppuccin, kanagawa, nightfox, everforest, brightburn** | Temas alternativos; se cargan solo si los eliges |
 | **lualine** | La barra de estado: modo, rama git, cambios, errores, archivo, posición |
 | **nvim-web-devicons** | Iconos de archivos en telescope, trouble y lualine |
 
@@ -268,8 +268,17 @@ Se activan solo cuando hay un servidor de lenguaje conectado al archivo.
 
 ### Tema y transparencia
 
-- El tema activo es **rose-pine-moon**, con **fondo transparente**: se ve el
+- El tema activo es **tokyonight-storm**, con **fondo transparente**: se ve el
   fondo del terminal a través del editor.
+- Temas instalados y sus variantes (todas funcionan con `:colorscheme <nombre>`):
+  - **tokyonight**: `tokyonight-night`, `tokyonight-storm`, `tokyonight-moon`, `tokyonight-day` (claro)
+  - **rose-pine**: `rose-pine-main`, `rose-pine-moon`, `rose-pine-dawn` (claro)
+  - **gruvbox**: `gruvbox` (oscuro o claro según `:set background`)
+  - **catppuccin**: `catppuccin-mocha`, `catppuccin-macchiato`, `catppuccin-frappe`, `catppuccin-latte` (claro)
+  - **kanagawa**: `kanagawa-wave`, `kanagawa-dragon`, `kanagawa-lotus` (claro)
+  - **nightfox**: `nightfox`, `duskfox`, `nordfox`, `terafox`, `carbonfox`, `dayfox` y `dawnfox` (claros)
+  - **everforest**: `everforest` (oscuro o claro según `:set background`)
+  - **brightburn**: `brightburn`
 - La transparencia es **global e independiente del tema**: el interruptor es
   `vim.g.transparent_enabled` (en `lua/kevs/lazy/colors.lua`). Una
   automatización la reaplica cada vez que cambia el tema, sea cual sea, y sin
@@ -281,8 +290,9 @@ Se activan solo cuando hay un servidor de lenguaje conectado al archivo.
 
 ### Cómo se muestran los errores
 
-- **Texto del error al final de la línea** (virtual text), en su color de
-  severidad.
+- **Sin texto inline**: los errores no se escriben al final de la línea
+  (decisión deliberada, para no llenar la pantalla de ruido). El detalle
+  se lee con `<leader>vd`.
 - **Iconos en la columna izquierda**:  error,  aviso,  pista,  info.
 - **Ventana flotante con borde redondeado** al pulsar `<leader>vd`, para leer
   el mensaje completo con calma.

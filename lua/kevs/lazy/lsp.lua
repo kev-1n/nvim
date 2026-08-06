@@ -147,11 +147,11 @@ return {
             })
         })
 
-        -- Diagnósticos: texto inline (Neovim 0.11+ lo trae apagado por
-        -- defecto), iconos en la columna de signos y ventana flotante
-        -- con borde redondeado (<leader>vd).
+        -- Diagnósticos: sin texto inline (preferencia: leer el detalle con
+        -- <leader>vd en la ventana flotante); solo iconos en la columna
+        -- de signos.
         vim.diagnostic.config({
-            virtual_text = true,
+            virtual_text = false,
             signs = {
                 text = {
                     [vim.diagnostic.severity.ERROR] = "",
