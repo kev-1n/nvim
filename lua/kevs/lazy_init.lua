@@ -20,3 +20,13 @@ require("lazy").setup({
         enabled = false,
     },
 })
+
+-- Aplica el tema por defecto (se elige en lua/kevs/lazy/colors.lua con
+-- vim.g.tema_por_defecto). A esta altura todos los temas ya cargaron.
+local ok = pcall(vim.cmd.colorscheme, vim.g.tema_por_defecto or "default")
+if not ok then
+    vim.notify(
+        "Tema '" .. tostring(vim.g.tema_por_defecto) .. "' no encontrado — revisa vim.g.tema_por_defecto en colors.lua",
+        vim.log.levels.WARN
+    )
+end

@@ -247,8 +247,7 @@ Se activan solo cuando hay un servidor de lenguaje conectado al archivo.
 
 | Plugin | Función |
 |---|---|
-| **tokyonight** | El tema activo (variante storm) |
-| **rose-pine, gruvbox, catppuccin, kanagawa, nightfox, everforest, brightburn** | Temas alternativos; se cargan solo si los eliges |
+| **tokyonight, rose-pine, gruvbox, catppuccin, kanagawa, nightfox, everforest, brightburn** | Los 8 temas instalados; el activo se elige con una línea en `colors.lua` |
 | **lualine** | La barra de estado: modo, rama git, cambios, errores, archivo, posición |
 | **nvim-web-devicons** | Iconos de archivos en telescope, trouble y lualine |
 
@@ -268,8 +267,14 @@ Se activan solo cuando hay un servidor de lenguaje conectado al archivo.
 
 ### Tema y transparencia
 
-- El tema activo es **tokyonight-storm**, con **fondo transparente**: se ve el
-  fondo del terminal a través del editor.
+- El tema por defecto se elige **editando una sola línea** al inicio de
+  `lua/kevs/lazy/colors.lua`:
+
+  ```lua
+  vim.g.tema_por_defecto = "nightfox"   -- vale cualquier variante de abajo
+  ```
+
+- El fondo es **transparente**: se ve el fondo del terminal a través del editor.
 - Temas instalados y sus variantes (todas funcionan con `:colorscheme <nombre>`):
   - **tokyonight**: `tokyonight-night`, `tokyonight-storm`, `tokyonight-moon`, `tokyonight-day` (claro)
   - **rose-pine**: `rose-pine-main`, `rose-pine-moon`, `rose-pine-dawn` (claro)
@@ -285,8 +290,9 @@ Se activan solo cuando hay un servidor de lenguaje conectado al archivo.
   estropear los colores del texto.
 - Para probar temas: `<leader>vc` abre un selector con vista previa en vivo.
   Para alternar la transparencia: `<leader>zt`.
-- Los temas alternativos no gastan tiempo de arranque: se cargan solo al
-  elegirlos.
+- Los temas no gastan tiempo de arranque: solo se carga el que está en uso.
+  Al abrir el selector (`<leader>vc`) se cargan todos automáticamente para
+  poder listarlos.
 
 ### Cómo se muestran los errores
 
